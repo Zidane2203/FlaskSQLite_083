@@ -2,7 +2,7 @@ import os
 import sqlite3
 from contextlib import closing
 
-from flask import Flask, flash, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, url_for
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "books.db")
@@ -41,6 +41,10 @@ def baca_form():
     return judul, penulis, None
 
 
+def cari_buku(conn, id):
+    return conn.execute("SELECT * FROM books WHERE id = ?", (id,)).fetchone()
+
+
 @app.route("/")
 def index():
     q = request.args.get("q", "").strip()
@@ -70,6 +74,44 @@ def add():
             flash("Buku berhasil ditambahkan.", "success")
             return redirect(url_for("index"))
     return render_template("add.html", judul=judul, penulis=penulis)
+
+
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit(id):
+    with closing(get_db()) as conn:
+        book = cari_buku(conn, id)
+    if book is None:
+        abort(404)
+    if request.method == "POST":
+        judul, penulis, error = baca_form()
+        if error:
+            flash(error, "error")
+            book = {"id": id, "judul": judul, "penulis": penulis}
+        else:
+            with closing(get_db()) as conn, conn:
+                conn.execute(
+                    "UPDATE books SET judul = ?, penulis = ? WHERE id = ?",
+                    (judul, penulis, id),
+                )
+            flash("Data buku berhasil diperbarui.", "success")
+            return redirect(url_for("index"))
+    return render_template("edit.html", book=book)
+
+
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    with closing(get_db()) as conn, conn:
+        terhapus = conn.execute("DELETE FROM books WHERE id = ?", (id,)).rowcount
+    if terhapus:
+        flash("Buku berhasil dihapus.", "success")
+    else:
+        flash("Buku tidak ditemukan.", "error")
+    return redirect(url_for("index"))
+
+
+@app.errorhandler(404)
+def tidak_ditemukan(_):
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":

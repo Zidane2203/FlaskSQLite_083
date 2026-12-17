@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Tidak Ditemukan{% endblock %}
+{% block content %}
+<h1 class="title">404</h1>
+<p class="empty">Halaman atau buku yang Anda cari tidak ditemukan.</p>
+<div class="center">
+    <a href="{{ url_for('index') }}" class="btn primary">Kembali ke Daftar Buku</a>
+</div>
+{% endblock %}

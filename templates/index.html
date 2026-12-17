@@ -18,6 +18,12 @@
     <article class="card">
         <h3>{{ b.judul }}</h3>
         <p>{{ b.penulis }}</p>
+        <div class="card-actions">
+            <a href="{{ url_for('edit', id=b.id) }}" class="btn">Edit</a>
+            <form method="post" action="{{ url_for('delete', id=b.id) }}" onsubmit="return confirm('Hapus buku ini?')">
+                <button type="submit" class="btn danger">Hapus</button>
+            </form>
+        </div>
     </article>
     {% else %}
     <p class="empty">

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Buku{% endblock %}
+{% block content %}
+<h1 class="title">Edit Buku</h1>
+<form method="post" class="form">
+    <label for="judul">Judul</label>
+    <input type="text" id="judul" name="judul" maxlength="100" value="{{ book.judul }}" required autofocus>
+    <label for="penulis">Penulis</label>
+    <input type="text" id="penulis" name="penulis" maxlength="100" value="{{ book.penulis }}" required>
+    <div class="form-actions">
+        <button type="submit" class="btn primary">Perbarui</button>
+        <a href="{{ url_for('index') }}" class="btn">Kembali</a>
+    </div>
+</form>
+{% endblock %}

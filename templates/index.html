@@ -10,6 +10,7 @@
         <button type="submit" class="btn">Cari</button>
         {% if q %}<a href="{{ url_for('index') }}" class="btn ghost">Reset</a>{% endif %}
     </form>
+    <a href="{{ url_for('add') }}" class="btn primary">+ Tambah Buku</a>
 </div>
 
 <div class="card-list">

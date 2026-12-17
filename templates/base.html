@@ -10,6 +10,15 @@
         <header class="header">
             <a class="brand" href="{{ url_for('index') }}">Perpustakaan Mini</a>
         </header>
+        {% with pesan = get_flashed_messages(with_categories=true) %}
+        {% if pesan %}
+        <div class="flash-wrap">
+            {% for kategori, isi in pesan %}
+            <div class="flash {{ kategori }}">{{ isi }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
         {% block content %}{% endblock %}
     </div>
 </body>

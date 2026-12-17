@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Daftar Buku{% endblock %}
+{% block content %}
+<h1 class="title">Daftar Buku</h1>
+<p class="subtitle">{{ total }} buku tersimpan</p>
+
+<div class="toolbar">
+    <form method="get" action="{{ url_for('index') }}" class="search">
+        <input type="search" name="q" value="{{ q }}" placeholder="Cari judul atau penulis" aria-label="Cari buku">
+        <button type="submit" class="btn">Cari</button>
+        {% if q %}<a href="{{ url_for('index') }}" class="btn ghost">Reset</a>{% endif %}
+    </form>
+</div>
+
+<div class="card-list">
+    {% for b in books %}
+    <article class="card">
+        <h3>{{ b.judul }}</h3>
+        <p>{{ b.penulis }}</p>
+    </article>
+    {% else %}
+    <p class="empty">
+        {% if q %}Tidak ada buku yang cocok dengan "{{ q }}".{% else %}Belum ada buku. Tambahkan buku pertama Anda.{% endif %}
+    </p>
+    {% endfor %}
+</div>
+{% endblock %}

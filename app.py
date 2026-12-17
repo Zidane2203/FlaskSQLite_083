@@ -2,7 +2,7 @@ import os
 import sqlite3
 from contextlib import closing
 
-from flask import Flask
+from flask import Flask, render_template, request
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "books.db")
@@ -31,9 +31,18 @@ def init_db():
 
 @app.route("/")
 def index():
+    q = request.args.get("q", "").strip()
     with closing(get_db()) as conn:
+        if q:
+            pola = f"%{q}%"
+            books = conn.execute(
+                "SELECT * FROM books WHERE judul LIKE ? OR penulis LIKE ? ORDER BY id DESC",
+                (pola, pola),
+            ).fetchall()
+        else:
+            books = conn.execute("SELECT * FROM books ORDER BY id DESC").fetchall()
         total = conn.execute("SELECT COUNT(*) FROM books").fetchone()[0]
-    return f"Aplikasi berjalan. Jumlah buku: {total}"
+    return render_template("index.html", books=books, q=q, total=total)
 
 
 if __name__ == "__main__":

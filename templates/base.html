@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Daftar Buku{% endblock %} | Perpustakaan Mini</title>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a class="brand" href="{{ url_for('index') }}">Perpustakaan Mini</a>
+        </header>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
